@@ -35,7 +35,7 @@ const Contact = ({ translations, currentLang }) => {
 
   const handleWhatsApp = async () => {
     if (!(await validateForm())) return;
-    const phoneNumber = '6281315379958';
+    const phoneNumber = '6283876951655';
     const textWA = currentLang === 'id' 
       ? `Halo Bintang Dwi Anggara,%0A%0APerkenalkan saya *${formData.name}*.%0AEmail saya: ${formData.email}%0A%0ASaya ingin mendiskusikan hal berikut:%0A"${formData.message}"%0A%0ATerima kasih.`
       : `Hello Bintang Dwi Anggara,%0A%0AI am *${formData.name}*.%0AMy email: ${formData.email}%0A%0AI would like to discuss the following:%0A"${formData.message}"%0A%0AThank you.`;
@@ -44,7 +44,7 @@ const Contact = ({ translations, currentLang }) => {
 
   const handleEmail = async () => {
     if (!(await validateForm())) return;
-    const emailTo = 'bintangdwianggara9@gmail.com';
+    const emailTo = 'bintangdwianggara1@gmail.com';
     const subject = currentLang === 'id' ? `Pesan dari ${formData.name} via Portfolio Website` : `Message from ${formData.name} via Portfolio Website`;
     const body = currentLang === 'id'
       ? `Halo Bintang Dwi Anggara,%0D%0A%0D%0APerkenalkan saya ${formData.name}.%0D%0AEmail: ${formData.email}%0D%0A%0D%0ASaya ingin mendiskusikan hal berikut:%0D%0A"${formData.message}"%0D%0A%0D%0ATerima kasih.`
@@ -72,7 +72,7 @@ const Contact = ({ translations, currentLang }) => {
                   </div>
                   <div>
                     <p className="text-xs md:text-sm text-gray-500">{translations[currentLang]['contact-email-label']}</p>
-                    <p className="text-white font-medium text-sm md:text-base">bintangdwianggara9@gmail.com</p>
+                    <a href="mailto:bintangdwianggara1@gmail.com" className="text-white font-medium text-sm md:text-base hover:text-purple-400 transition-colors">bintangdwianggara1@gmail.com</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 group">
@@ -81,7 +81,7 @@ const Contact = ({ translations, currentLang }) => {
                   </div>
                   <div>
                     <p className="text-xs md:text-sm text-gray-500">{translations[currentLang]['contact-google-label']}</p>
-                    <p className="text-white font-medium text-sm md:text-base">bintangdwianggara9@gmail.com</p>
+                    <a href="mailto:bintangdwianggara1@gmail.com" className="text-white font-medium text-sm md:text-base hover:text-purple-400 transition-colors">bintangdwianggara1@gmail.com</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 group">
@@ -90,7 +90,7 @@ const Contact = ({ translations, currentLang }) => {
                   </div>
                   <div>
                     <p className="text-xs md:text-sm text-gray-500">{translations[currentLang]['contact-whatsapp-label']}</p>
-                    <p className="text-white font-medium text-sm md:text-base">+62 813-1537-9958</p>
+                    <a href="https://wa.me/6283876951655" target="_blank" rel="noopener noreferrer" className="text-white font-medium text-sm md:text-base hover:text-green-400 transition-colors">+62 838-7695-1655</a>
                   </div>
                 </div>
               </div>

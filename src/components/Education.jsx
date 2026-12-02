@@ -94,6 +94,58 @@ const Education = ({ translations, currentLang }) => {
           </div>
 
           <div className="max-w-4xl mx-auto space-y-6">
+            {/* NSS Group Card (Current Job) */}
+            <div
+              className="glass-card p-8 rounded-3xl border border-purple-500/20 hover:border-purple-500/40 transition-all group relative overflow-hidden"
+              data-aos="fade-up"
+            >
+              <div className="absolute top-6 right-6 z-10">
+                <span className="px-3 py-1 bg-green-500/15 border border-green-500/30 text-green-400 text-xs font-bold rounded-full flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                  {currentLang === 'id' ? 'Saat Ini' : 'Current'}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                {/* Company Logo */}
+                <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 flex-shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xl p-4 relative z-10">
+                  <img
+                    src="/Picture/logo-nss.png"
+                    alt="NSS Group"
+                    className="w-full h-full object-contain"
+                    onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=NSS&background=dc2626&color=fff&bold=true'; }}
+                  />
+                </div>
+
+                <div className="flex-1 relative z-10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                      <h3 className="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                        {translations[currentLang]['exp-nss-title']}
+                      </h3>
+                      <p className="text-purple-400 font-medium">
+                        {translations[currentLang]['exp-nss-company']}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-400 leading-relaxed mb-6">
+                    {translations[currentLang]['exp-nss-desc']}
+                  </p>
+
+                  <div className="flex flex-wrap gap-3">
+                    {['Marketing Strategy', 'Consumer Data', 'WhatsApp Blast', 'Engagement'].map((skill, index) => (
+                      <span key={index} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-400 text-xs">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Decorative Background Glow */}
+              <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-purple-600/10 rounded-full blur-[100px] pointer-events-none group-hover:bg-purple-600/20 transition-colors"></div>
+            </div>
+
             <div 
               onClick={() => navigate('/dhimas-detail')}
               className="glass-card p-8 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all group cursor-pointer relative overflow-hidden"
