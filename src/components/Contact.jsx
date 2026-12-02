@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Swal from 'sweetalert2';
 
 const Contact = ({ translations, currentLang }) => {
   const [formData, setFormData] = useState({
@@ -12,8 +11,9 @@ const Contact = ({ translations, currentLang }) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
-  const validateForm = () => {
+  const validateForm = async () => {
     if (!formData.name || !formData.email || !formData.message) {
+      const { default: Swal } = await import('sweetalert2');
       Swal.fire({
         title: currentLang === 'id' ? 'Waduh, Belum Lengkap!' : 'Oops, Incomplete!',
         text: currentLang === 'id' 
@@ -33,8 +33,8 @@ const Contact = ({ translations, currentLang }) => {
     return true;
   };
 
-  const handleWhatsApp = () => {
-    if (!validateForm()) return;
+  const handleWhatsApp = async () => {
+    if (!(await validateForm())) return;
     const phoneNumber = '6281315379958';
     const textWA = currentLang === 'id' 
       ? `Halo Bintang Dwi Anggara,%0A%0APerkenalkan saya *${formData.name}*.%0AEmail saya: ${formData.email}%0A%0ASaya ingin mendiskusikan hal berikut:%0A"${formData.message}"%0A%0ATerima kasih.`
@@ -42,8 +42,8 @@ const Contact = ({ translations, currentLang }) => {
     window.open(`https://wa.me/${phoneNumber}?text=${textWA}`, '_blank');
   };
 
-  const handleEmail = () => {
-    if (!validateForm()) return;
+  const handleEmail = async () => {
+    if (!(await validateForm())) return;
     const emailTo = 'bintangdwianggara9@gmail.com';
     const subject = currentLang === 'id' ? `Pesan dari ${formData.name} via Portfolio Website` : `Message from ${formData.name} via Portfolio Website`;
     const body = currentLang === 'id'

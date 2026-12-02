@@ -171,3 +171,23 @@ input, textarea {
   .orb-1 { width: 250px; height: 250px; }
   .orb-2 { width: 300px; height: 300px; }
 }
+
+/* Accessibility: keyboard focus ring */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Accessibility: respect reduced-motion preference (also lighter on low-end devices) */
+@media (prefers-reduced-motion: reduce) {
+  body { cursor: auto; }
+  .cursor-dot,
+  .cursor-outline { display: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

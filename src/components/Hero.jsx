@@ -26,7 +26,7 @@ const Hero = ({ translations, currentLang }) => {
         <div className="relative w-36 h-36 md:w-52 md:h-52 rounded-full p-1.5 bg-gradient-to-tr from-purple-500 via-indigo-500 to-purple-500 shadow-2xl tilt-element overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/20 to-transparent animate-pulse"></div>
           <img 
-            src="/Picture/profil.png" 
+            src="/Picture/profil.jpg" 
             alt={translations[currentLang]['hero-profile-alt']}
             fetchPriority="high" 
             className="w-full h-full rounded-full object-cover border-4 border-[#050505] bg-gray-800 relative z-0" 

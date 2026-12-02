@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
@@ -43,12 +43,12 @@ import Projects from './components/Projects';
 import Blog from './components/Blog';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ProjectDetail from './pages/ProjectDetail';
-import BlogDetail from './pages/BlogDetail';
-import TechDetail from './pages/TechDetail';
-import EducationDetail from './pages/EducationDetail';
-import DhimasDetail from './pages/DhimasDetail';
-import Kok4Detail from './pages/Kok4Detail';
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const TechDetail = lazy(() => import('./pages/TechDetail'));
+const EducationDetail = lazy(() => import('./pages/EducationDetail'));
+const DhimasDetail = lazy(() => import('./pages/DhimasDetail'));
+const Kok4Detail = lazy(() => import('./pages/Kok4Detail'));
 
 const translations = {
   'id': {
@@ -200,6 +200,11 @@ function App() {
         <Cursor />
         <Navbar currentLang={currentLang} toggleLanguage={toggleLanguage} translations={translations} />
         
+        <Suspense fallback={
+          <div className="min-h-screen flex items-center justify-center bg-darkBg">
+            <div className="w-10 h-10 rounded-full border-2 border-purple-500/30 border-t-purple-500 animate-spin" aria-label="Loading"></div>
+          </div>
+        }>
         <Routes>
           <Route path="/" element={
             <main>
@@ -219,6 +224,7 @@ function App() {
           <Route path="/dhimas-detail" element={<DhimasDetail translations={translations} currentLang={currentLang} />} />
           <Route path="/kok4-detail" element={<Kok4Detail translations={translations} currentLang={currentLang} />} />
         </Routes>
+        </Suspense>
 
         <Footer translations={translations} currentLang={currentLang} />
       </div>

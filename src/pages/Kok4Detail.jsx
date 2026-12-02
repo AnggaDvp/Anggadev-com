@@ -44,7 +44,7 @@ const Kok4Detail = ({ translations, currentLang }) => {
                 {/* Gambar 1 */}
                 <div className="rounded-2xl overflow-hidden border border-white/10 my-8">
                   <img 
-                    src="/Picture/Page01.png" 
+                    src="/Picture/Page01.jpg" 
                     alt="KOK4INSTUDIO Product" 
                     className="w-full h-auto object-cover"
                     onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80' }}
@@ -58,7 +58,7 @@ const Kok4Detail = ({ translations, currentLang }) => {
                 {/* Gambar 2 */}
                 <div className="rounded-2xl overflow-hidden border border-white/10 my-8">
                   <img 
-                    src="/Picture/pic.png" 
+                    src="/Picture/pic.jpg" 
                     alt="KOK4INSTUDIO Collection" 
                     className="w-full h-auto object-cover"
                     onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80' }}

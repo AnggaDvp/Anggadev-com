@@ -9,6 +9,9 @@ const Navbar = ({ currentLang, toggleLanguage, translations }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Auto-hide hanya untuk perangkat berpointer presisi (desktop).
+    // Di perangkat sentuh navbar tetap tampil agar menu selalu bisa diakses.
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     let timeout;
     if (isVisible && !isMenuOpen && !isHovering) {
       timeout = setTimeout(() => {
